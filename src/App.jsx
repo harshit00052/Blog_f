@@ -1,4 +1,7 @@
+import Navbar from "./components/navbar";
 import Card from "./components/cards"
+// import "./App.css"
+import Intro from "./components/intro"
 import img1 from "./assets/blog1.jpeg"
 import img2 from "./assets/blog2.jpeg"
 import img3 from "./assets/blog3.jpeg"
@@ -9,6 +12,8 @@ import img7 from "./assets/blog7.jpeg"
 import img8 from "./assets/blog8.jpeg"
 import img9 from "./assets/blog9.jpeg"
 import img10 from "./assets/blog10.jpeg"
+import l_img from "./assets/company_logo.png"
+import p_img from "./assets/profile_pic.jpg"
 
 const app = () => {
 
@@ -62,49 +67,34 @@ const app = () => {
       text: "Machine learning allows computers to learn patterns from data and make predictions without being explicitly programmed for every individual task.",
       date: "2026-11-06"
     },
-    {
-      id: 7,
-      thumbnail: img7,
-      category: "Technology",
-      header: "How Technology is Changing Education",
-      text: "Technology has transformed traditional education through online learning platforms, interactive classrooms, AI-powered tools, and personalized learning experiences.",
-      date: "2026-11-04"
-    },
-    {
-      id: 8,
-      thumbnail: img8,
-      category: "Cloud Computing",
-      header: "Understanding Cloud Computing",
-      text: "Cloud computing provides access to computing resources over the internet. It helps businesses scale applications without maintaining expensive physical infrastructure.",
-      date: "2026-11-02"
-    },
-    {
-      id: 9,
-      thumbnail: img9,
-      category: "Career",
-      header: "Tips for Landing Your First Developer Job",
-      text: "Building practical projects, maintaining a strong portfolio, learning core concepts, and preparing for technical interviews can help you land your first developer role.",
-      date: "2026-10-30"
-    },
-    {
-      id: 10,
-      thumbnail: img10,
-      category: "Software Development",
-      header: "Why Clean Code Matters",
-      text: "Clean code is easy to read, understand, debug, and maintain. Writing meaningful variable names and reusable functions makes collaboration much easier.",
-      date: "2026-10-28"
-    }
+    
   ];
 
-
-
   return (
-    <div className="parent">
-      {
-        blogs.map(function(elem){
-          return <Card image={elem.thumbnail} category={elem.category} title={elem.title} text={elem.text} date={elem.date}/>
-        })
-      }
+    <div className="grid grid-cols-[150px_1fr] h-screen">
+      <Navbar />
+
+      <main className=" pl-15 pt-15 overflow-y-auto">
+        <div className="grid grid-rows-[100vh_100vh]">
+
+          <section className="grid grid-cols-[1fr_2fr]">
+            <Intro />
+          </section>
+
+          <section className="flex flex-col gap-5 w-full h-full border-t border-gray-200">
+            <h1 className="text-2xl font-bold pl-3">Featured Blogs</h1>
+            <div className="grid grid-cols-[1fr_1fr]">
+              {
+                blogs.map(function(elem){
+                  return <Card key={elem.id} image={elem.thumbnail} category={elem.category} title={elem.header} text={elem.text} date={elem.date}/>
+                })
+              }
+            </div>
+          </section>
+          
+        </div>
+      </main>
+
     </div>
     
   )
