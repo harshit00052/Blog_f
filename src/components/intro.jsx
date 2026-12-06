@@ -1,32 +1,24 @@
 // import "../styles/intro.css"
+import bg_img from "../assets/blog-bg.png"
 
 const Intro = () => {
     return (
-        <>
-            <div className="flex flex-col gap-8 pt-[20vh]">
+        <div className="grid lg:grid-cols-[1fr_2fr]">
+            <div className="max-w-[43ch] flex flex-col gap-5 justify-center">
                 <div>
-                    <p className="text-lg">A PERSONAL SPACE FOR IDEAS</p>
-                    <h1 className="text-5xl">Ideas, experiences & stories worth sharing.</h1>
+                    <p className="text-sm">A PERSONAL SPACE FOR IDEAS</p>
+                    <h1 className="text-5xl text-red-700">Ideas, experiences & stories worth sharing.</h1>
                 </div>
 
                 <div>
                     <p className="text-xl">Welcome to my little corner of the internet.</p>
                     <p className="text-sm">A place where I share thoughts, experiences, things I'm learning, and ideas that deserve to be explored.</p>
                 </div>
-
-                <div className="flex gap-10">
-                    <button className="explore">
-                        Explore Blogs →
-                    </button>
-                    <button className="contact">
-                        Get in Touch ↗
-                    </button>
-                </div>
             </div>
-            <div className="image_content">
-                <h1>hello here i will place the image </h1>
+            <div className="image_content flex items-center ">
+                <img src={bg_img} alt="BG"  className=" h-[80%] w-[80%] "/>
             </div>
-        </>
+        </div>
     )
 }
 
