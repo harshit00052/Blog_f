@@ -27,12 +27,12 @@ const MainContent = () => {
     ];
 
     return(
-            <div className="grid grid-rows-[80vh_auto] p-10">
+            <div className="flex flex-col gap-10 p-10">
                 <Intro />
 
-                <section className="flex flex-col gap-5 w-full h-full border-t border-gray-200">
+                <section className="flex flex-col gap-5 w-full border-t border-gray-200">
                     <h1 className="text-2xl font-bold pl-3">Featured Blogs</h1>
-                    <div className="grid grid-cols-[1fr_1fr]">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {
                         blogs.map(function(elem){
                             return <Card key={elem.id} image={elem.thumbnail} category={elem.category} title={elem.header} text={elem.text} date={elem.date}/>

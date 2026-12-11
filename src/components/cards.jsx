@@ -1,7 +1,7 @@
 // import '../styles/cards.css'
 
 
-const card = (props) => {
+const Card = (props) => {
     return (
         <div className="h-auto w-auto border-r border-b border-gray-200 p-3">
             <img src={props.image} width="170" height="179" alt="IMG" />
@@ -17,4 +17,4 @@ const card = (props) => {
     )
 }
 
-export default card
+export default Card

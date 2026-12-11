@@ -4,7 +4,7 @@ import bg_img from "../assets/blog-bg.png"
 const Intro = () => {
     return (
         <div className="grid lg:grid-cols-[1fr_2fr]">
-            <div className="max-w-[43ch] flex flex-col gap-5 justify-center">
+            <div className="lg:max-w-[43ch]  flex flex-col gap-5 justify-center">
                 <div>
                     <p className="text-sm">A PERSONAL SPACE FOR IDEAS</p>
                     <h1 className="text-5xl text-red-700">Ideas, experiences & stories worth sharing.</h1>

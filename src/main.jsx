@@ -4,7 +4,12 @@ import './index.css'
 import App from './App.jsx'
 import FakeApp from './test.jsx'
 import { BrowserRouter } from 'react-router-dom'
+import BlogContextProvider from './context/Blogcontextprovider.jsx'
 
 createRoot(document.getElementById('root')).render(
-    <BrowserRouter><App /></BrowserRouter>
+    <BlogContextProvider>
+        <BrowserRouter>
+            <App />
+        </BrowserRouter>
+    </BlogContextProvider>
 )
